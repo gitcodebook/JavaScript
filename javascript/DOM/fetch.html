@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch Method</title>
+</head>
+
+<body>
+    <h1 style="text-align: center;">My Product Page</h1>
+    <hr>
+    <div class="cardContainer" style="display: flex;flex-wrap: wrap;">
+
+    </div>
+
+
+    <script>
+        // API (APPLICATION PROGRAMMING INTERFACE)
+        let serverRes = fetch('https://fakestoreapi.com/products')
+
+        serverRes
+            .then((res) => res.json())
+            .then((data) =>
+                data.map((data) => {
+                    let container = document.querySelector('.cardContainer');
+                    let img = document.createElement('img')
+                    let card = document.createElement('div');
+                    let h4 = document.createElement('h4')
+                    let p = document.createElement('p');
+                    let btn = document.createElement('button')
+
+                    img.setAttribute('alt', 'no iimage found')
+                    img.setAttribute('src', `${data.image}`)
+                    img.style.width = '50%'
+
+                    card.style.width = '12rem'
+                    card.style.border = 'solid';
+                    card.style.margin = '5px'
+                    card.style.display = 'flex'
+                    card.style.flexDirection = 'column'
+                    card.style.justifyContent = 'space-between'
+
+                    btn.innerText = 'Buy Now'
+
+                    h4.innerText = data.title;
+                    p.innerText = data.price;
+                    container.appendChild(card);
+
+                    card.appendChild(img)
+                    card.appendChild(h4)
+                    card.appendChild(btn)
+                })
+            ).catch((err) => console.log(`Error While Fetching Dataa !!!! : ${err}`))
+    </script>
+
+
+
+</body>
+
+</html>

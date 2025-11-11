@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>todo Application</h1>
+    <hr>
+    <input type="text" placeholder="msg....">
+    <button type="submit">Submit</button>
+    <ul class="list-elements">
+    </ul>
+    <script>
+        // Use localStorage to store all input values as a todo list
+        const input = document.querySelector('input[type="text"]');
+        const button = document.querySelector('button[type="submit"]');
+        const ul = document.querySelector('.list-elements');
+
+        // Load todos from localStorage on page load
+        function loadTodos() {
+            ul.innerHTML = '';
+            const todos = JSON.parse(localStorage.getItem('todos')) || [];
+            todos.forEach(todo => {
+                const li = document.createElement('li');
+                li.textContent = todo;
+                ul.appendChild(li);
+            });
+        }
+        button.addEventListener('click', function () {
+            const value = input.value.trim();
+            if (value) {
+                // getting old todo
+                const todos = JSON.parse(localStorage.getItem('todos')) || [];
+                todos.push(value);
+                // setting new todo
+                localStorage.setItem('todos', JSON.stringify(todos));
+                loadTodos();
+                input.value = "";
+            }
+        });
+        loadTodos();
+    </script>
+</body>
+
+</html>

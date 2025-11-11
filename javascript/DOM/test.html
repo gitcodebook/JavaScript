@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+
+    <button>Start</button>
+
+    <script>
+
+        const randomColor = () => {
+            let colorCode = '0123456789ABCDEF'
+            let color = "#";
+            for (let i = 0; i < 6; i++) {
+                color += colorCode[Math.floor(Math.random() * 16)]
+            }
+            return color;
+        }
+
+        let startChangingColor = () => {
+            setInterval(() => {
+                document.body.style.backgroundColor = randomColor();
+            }, 1000)
+        }
+
+        document.querySelector('button').addEventListener('click', startChangingColor);
+
+
+
+
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+    <style>
+        .card {
+            background-color: rgb(119, 119, 223);
+            width: 200px;
+            padding: 22px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- list all the Events -->
+    <!--1. click
+    2. dblclick
+    3. mouseover
+    4. mouseout
+    7. change
+    8. submit
+    9. scroll -->
+    <!-- event Listerners -->
+    <div class="card">
+        <img src="" alt="no image">
+        <h1>Hello </h1>
+        <button>Click me</button>
+    </div>
+    <script>
+        let btn = document.querySelector('button');
+        let card = document.querySelector('.card')
+        // element.addEventListener('event', callBackFn)
+        // btn.addEventListener('click', function (){})
+
+        btn.addEventListener('dblclick', () => {
+            document.querySelector('h1').innerText = 'ye kya kiya !!'
+            document.querySelector('h1').style.color = 'white';
+        })
+        card.addEventListener('mouseover', () => {
+            card.style.backgroundColor = 'blue';
+            card.style.transition = '.5s'
+        })
+        card.addEventListener('mouseout', () => {
+            card.style.backgroundColor = 'yellow';
+            card.style.transition = '.5s'
+        })
+    </script>
+</body>
+
+</html>
